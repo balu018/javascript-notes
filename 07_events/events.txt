@@ -1,0 +1,152 @@
+What are Events in JavaScript?
+------------------------------
+
+In JavaScript, events are actions or occurrences that happen in the browser, like:
+
+Clicking a button ✅
+
+Typing in a text box ✍️
+
+Loading a page 🌐
+
+Moving the mouse 🖱️
+
+JavaScript allows you to react to these events using event handlers.
+
+✅ Basic Structure
+
+<button onclick="sayHello()">Click Me</button>
+
+<script>
+  function sayHello() {
+    alert("Hello!");
+  }
+</script>
+🔍 Explanation:
+onclick is an event.
+
+sayHello() is the event handler function.
+
+🧱 Types of Event 
+-------------------
+
+1. Inline Event Handlers (Not recommended in big apps)
+
+<button onclick="alert('Hi')">Click</button>
+
+2. DOM Property Method (Better)
+
+const btn = document.querySelector('button');
+btn.onclick = function() {
+  alert('Hello again!');
+};
+
+
+3. addEventListener() ✅ (Best Practice)
+
+const btn = document.querySelector('button');
+btn.addEventListener('click', () => {
+  alert('Clicked using addEventListener!');
+});
+
+
+
+🧩 Common Events
+-----------------
+
+Event Type	Description
+click	User clicks an element
+mouseover	Mouse pointer enters element
+mouseout	Mouse leaves element
+keydown	Key is pressed down
+keyup	Key is released
+input	Value of input changes
+submit	Form is submitted
+load	Page or image fully loaded
+change	Value in input/select changes
+
+💡 Event Object
+When an event occurs, JS gives you an event object with info like:
+
+What triggered the event
+
+Mouse position
+
+Key pressed
+
+timeStamp
+x
+y
+target -> describes the element that the event is called like button....
+
+
+document.querySelector('button').addEventListener('click', function(event) {
+  console.log(event); // full event object
+});
+
+
+
+
+🎯 Event Target
+
+document.addEventListener('click', function(e) {
+  console.log(e.target); // element that was clicked
+});
+
+
+
+
+
+
+⚠️ Event Bubbling and Capturing (Important for Interviews)
+-------------------------------------------------------------
+
+Events flow in 2 phases:
+
+Capturing Phase (from root → child)
+
+Bubbling Phase (from child → root)
+
+
+parent.addEventListener('click', () => alert('Parent'), false); // bubbling
+child.addEventListener('click', () => alert('Child'), false); // bubbling
+Use true as third argument for capturing.
+
+🛑 Stop Propagation
+--------------------
+
+If you don’t want the event to bubble up:
+
+
+element.addEventListener('click', function(e) {
+  e.stopPropagation();
+});
+
+
+
+
+✂️ removeEventListener
+---------------------
+To remove an event:
+
+
+function greet() {
+  alert('Hello!');
+}
+
+btn.addEventListener('click', greet);
+btn.removeEventListener('click', greet);
+
+
+
+
+🎯 Practice Tasks
+Add click event to a button.
+
+Change background color on mouseover.
+
+Capture keystrokes using keydown.
+
+Stop bubbling on nested elements.
+
+Validate a form with submit event.

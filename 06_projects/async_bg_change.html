@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG change</title>
+</head>
+<body>
+    <button id="start">start</button>
+    <button id="end">end</button>
+</body>
+<script>
+    const btn1=document.querySelector("#start")
+    const btn2=document.querySelector("#end")
+    let change;
+    btn1.addEventListener('click',function(event){
+        change=setInterval(function(){
+            const num = Math.floor(Math.random() * 16777215).toString(16);
+            document.querySelector("body").style.backgroundColor=`#${num}`
+        },1000)
+    })
+
+    btn2.addEventListener('click',function(event){
+        clearInterval(change);
+    })
+
+</script>
+</html>

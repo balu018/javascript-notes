@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI CALCULATOR</title>
+    <style>
+        .main{
+            display: grid;
+            justify-content: center;
+            align-items: center;
+
+        }
+        #form{
+            
+            background-color: rgb(54, 164, 194);
+
+            height: 250px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div><h1>enter your details</h1></div>
+        <form id="form">
+            enter height: <input type="text" placeholder="enter height in cm" id="height"><br>
+            enter weight: <input type="text" placeholder="enter weight in kg" id="weight">
+            <br>
+            <center><input type="submit" value="submit" id="button"></center>
+            <div class="result"></div>
+        </form>
+    </div>
+</body>
+<script>
+    
+    const form=document.getElementById('form');
+    const result=document.querySelector('.result');
+    form.addEventListener('submit',function(event){
+        event.preventDefault();
+        const height=parseFloat(document.querySelector('#height').value)/100;
+        const weight=parseFloat(document.querySelector('#weight').value);
+        result.innerHTML=(weight/(height*height)).toFixed(2);
+    })
+    
+
+</script>
+</html>

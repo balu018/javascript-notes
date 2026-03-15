@@ -1,0 +1,144 @@
++++++++++++++++++++++++++++++++++ selectors +++++++++++++++++++++++++++++++++
+
+1. findElementById() -> takes id as input and returns the html tag of the idelement
+
+2. findElementByClassName() -> takes the class name as input and return the html collection of elements in that class name
+
+3.getAttribute() -> used to get the specified attribute
+This method retrieves the value of a specific attribute from an element.
+
+let element = document.getElementById("myDiv");
+let className = element.getAttribute("class");
+let dataId = element.getAttribute("data-id");
+
+console.log(className); // "highlight"
+console.log(dataId);    // "1234"
+
+4. setAttribute() ->  
+This method sets a new attribute or changes the value of an existing attribute.
+
+let element = document.getElementById("myDiv");
+element.setAttribute("class", "highlight");
+element.setAttribute("data-id", "1234");
+If the attribute doesn't exist, it adds it.
+
+If the attribute already exists, it updates the value.
+
+5. querySelector() -> takes the element name as input like div , h1, span,.......and return the elements that first occurs
+
+6. querySelectorAll()  -> takes the element name as input like above and returns the list of nodes (it is diff from array) as output that consists of all the elements with the match
+
+7.In JavaScript (DOM), there are several methods and properties to access the child elements of a DOM node. Here's a complete list categorized and explained clearly:
+
+🔸 1. .children
+Returns a live HTMLCollection of element nodes only (not text or comments).
+
+let parent = document.getElementById("parent");
+let childElements = parent.children;
+
+
+🔸 2. .childNodes
+Returns a live NodeList of all child nodes including elements, text, and comment nodes.
+
+let allNodes = parent.childNodes;
+
+
+🔸 3. .firstChild
+Returns the first child node (can be a text, comment, or element).
+
+let first = parent.firstChild;
+
+
+🔸 4. .firstElementChild
+Returns the first child that is an element.
+
+let firstElement = parent.firstElementChild;
+
+
+🔸 5. .lastChild
+Returns the last child node (can be text or comment too).
+
+let last = parent.lastChild;
+
+
+🔸 6. .lastElementChild
+Returns the last child that is an element.
+
+let lastElement = parent.lastElementChild;
+
+
+🔸 7. .hasChildNodes()
+Returns true if the node has any child nodes (including text).
+
+if (parent.hasChildNodes()) {
+  console.log("It has children");
+}
+
+
+🔸 8. .querySelectorAll() (Indirect)
+You can use this to get all child elements matching a CSS selector.
+
+let divChildren = parent.querySelectorAll("div"); // All <div> children inside parent
+
+nextElementSibling
+✅ Definition:
+It returns the next sibling element node of the current element — ignores text, comments, and other node types.
+
+✅ Syntax:
+javascript
+Copy
+Edit
+element.nextElementSibling
+
+
+
+9.  .innerHTML   ->  returns the element's content  returns the entire HTML markup inside an element as a string.
+
+10.  .innerText   ->  returns the element's content excluding the hidden content
+
+
+11.  .textContent   ->  returns the element's content including the hidden content
+
+
++++++++++++++++++++++++++++++++++ some coding practices to know +++++++++++++++++++++++++++++++++++++++++
+
+traditional methods :
+---------------------
+
+for ex i have a div i want to change the content of the div then what i will do 
+
+const ele = document.querySelector('div')
+ele.innerHTML="raju"
+
+optimized method:
+-----------------
+
+const ele = document.querySelector('div');
+
+const span = document.createElement('span');
+span.textContent = "raju";
+
+ele.innerHTML = ""; // optional: clear old content
+ele.appendChild(span);
+
+
+
++++++++++++++++++++++++++++++++++++++++ HOW TO CREATE AN ELEMENT USING DOM API ++++++++++++++++++++++++++++
+
+// 1. Create the element
+const newElement = document.createElement('tagName');
+
+// 2. Set properties or text
+newElement.textContent = 'Your text here';
+// OR
+newElement.innerHTML = '<b>Bold text</b>'; // if needed
+
+// 3. Optionally set attributes or styles
+newElement.setAttribute('class', 'my-class');
+newElement.style.color = 'blue';
+
+// 4. Append to a parent element
+const parent = document.querySelector('#parent-id');
+parent.appendChild(newElement);   /// because the created element is in memory does not reflected on the web page so we have to append to the parent element
+
+

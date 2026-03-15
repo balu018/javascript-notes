@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main-heading{
+            /* padding: 10px 10px 10px 10px;
+            border-color: black; */
+            border: 2px 2px 2px 2px;
+        }
+        .button{
+            padding: 50px 50px 50px 50px;
+            border-color: black;
+            border: 2px 2px 2px 2px;
+        }
+        #blue{
+            background-color: blue;
+        }
+        #red{
+            background-color: red;
+        }
+        #green{
+            background-color: green;
+        }
+        #white{
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas">
+        
+    <center>
+        <span class="button" id="blue"></span>
+        <span class="button" id="white"></span>
+        <span class="button" id="red"></span>
+        <span class="button" id="green"></span>
+    </center>
+    </div>
+    
+</body>
+<script>
+    let body=document.querySelector("body");
+    let ele=document.querySelectorAll(".button");
+    ele.forEach(function(item){
+        item.addEventListener('click',function(e){
+            if(e.target.id==='white'){
+                body.style.backgroundColor='white';
+            }
+            if(e.target.id==='red'){
+                body.style.backgroundColor='red';
+            }
+            if(e.target.id==='green'){
+                body.style.backgroundColor='green';
+            }
+            if(e.target.id==='blue'){
+                body.style.backgroundColor='blue';
+            }
+        });
+    });
+</script>
+</html>

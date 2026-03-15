@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>counter</title>
+    <style>
+        body{
+            display:grid;
+            justify-content: center;
+            align-items:center;
+        }
+    </style>
+</head>
+<body>
+    <span id="display">0</span>
+    <div style="display: flex;">
+        <button type="button" id="start">start</button>
+        <button type="button" id="end">end</button>
+    </div>
+    
+</body>
+<script>
+    const display=document.querySelector("#display");
+    let cnt=parseInt(display.textContent);
+    console.log(cnt);
+    const btn1=document.querySelector("#start");
+    const btn2=document.querySelector("#end");
+    let interval;
+    btn1.addEventListener('click',function(e){
+        interval=setInterval(function(){
+            display.innerHTML=`${cnt}`;
+            cnt++;
+        },1000);
+    })
+
+    btn2.addEventListener('click',function(e){
+        clearInterval(interval);
+    })
+
+
+</script>
+</html>

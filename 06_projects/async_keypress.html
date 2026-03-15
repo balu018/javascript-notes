@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>key press</title>
+    <style>
+        body{
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            
+        }
+        #text{
+            height:0%;
+        }
+    </style>
+</head>
+<body>
+    <div id="text">
+        press any key
+    </div>
+</body>
+<script>
+    const keyw=window.addEventListener('keydown',function(e){
+        document.getElementById("text").innerHTML=e.key;
+
+    })
+</script>
+</html>

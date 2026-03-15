@@ -1,0 +1,167 @@
+What is DOM (Document Object Model) in JavaScript?
+The DOM (Document Object Model) is a programming interface for web documents. It represents the structure of an HTML or XML document as a tree of objects, allowing programming languages like JavaScript to interact with, modify, and manipulate web pages dynamically.
+
+Structure of the DOM:
+Consider this HTML:
+
+html
+Copy
+Edit
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sample</title>
+  </head>
+  <body>
+    <h1>Hello World</h1>
+    <p>This is a paragraph.</p>
+  </body>
+</html>
+The DOM represents it like a tree structure:
+
+css
+Copy
+Edit
+Document
+ └── html
+      ├── head
+      │    └── title
+      └── body
+           ├── h1
+           └── p
+Each element becomes a node, and there are different types:
+
+Element nodes (like <h1>, <p>)
+
+Text nodes (actual text inside elements)
+
+Comment nodes
+
+Document node (root)
+
+Why DOM is Important?
+Without the DOM, a webpage would be static. The DOM allows JavaScript to:
+
+Change content (text, HTML)
+
+Modify structure (add/remove elements)
+
+Change styles dynamically
+
+Handle user events (clicks, input, etc.)
+
+DOM Manipulation in JavaScript
+DOM manipulation refers to using JavaScript to create, access, change, or delete elements and attributes in the DOM.
+
+1. Accessing Elements
+JavaScript provides several methods:
+
+js
+Copy
+Edit
+// By ID
+const heading = document.getElementById("main-heading");
+
+// By class
+const paragraphs = document.getElementsByClassName("info");
+
+// By tag name
+const divs = document.getElementsByTagName("div");
+
+// Using CSS selectors
+const firstPara = document.querySelector("p");
+const allParas = document.querySelectorAll("p");
+2. Changing Content
+js
+Copy
+Edit
+// Change text
+heading.textContent = "New Heading";
+
+// Change HTML
+firstPara.innerHTML = "<b>Bold Paragraph</b>";
+3. Changing Attributes
+js
+Copy
+Edit
+// Change attribute
+document.querySelector("img").src = "new-image.jpg";
+
+// Add custom attribute
+firstPara.setAttribute("data-id", "123");
+
+// Get attribute
+let id = firstPara.getAttribute("data-id");
+4. Changing Styles
+js
+Copy
+Edit
+heading.style.color = "blue";
+heading.style.fontSize = "30px";
+Or via class manipulation:
+
+js
+Copy
+Edit
+heading.classList.add("highlight");
+heading.classList.remove("highlight");
+heading.classList.toggle("active");
+5. Creating and Adding Elements
+js
+Copy
+Edit
+const newDiv = document.createElement("div");
+newDiv.textContent = "I'm a new div!";
+document.body.appendChild(newDiv); // Adds to the end of body
+You can also insert before or after certain elements:
+
+js
+Copy
+Edit
+document.body.insertBefore(newDiv, existingElement);
+6. Removing Elements
+js
+Copy
+Edit
+const element = document.getElementById("to-remove");
+element.remove(); // Modern way
+
+// Older way
+element.parentNode.removeChild(element);
+7. Event Handling
+DOM manipulation is most powerful when combined with events:
+
+js
+Copy
+Edit
+document.querySelector("button").addEventListener("click", function() {
+  alert("Button clicked!");
+});
+Real Example
+html
+Copy
+Edit
+<button id="btn">Click me</button>
+<p id="text">Old Text</p>
+
+<script>
+  const btn = document.getElementById("btn");
+  const text = document.getElementById("text");
+
+  btn.addEventListener("click", () => {
+    text.textContent = "You clicked the button!";
+    text.style.color = "green";
+  });
+</script>
+Summary Table
+Action	Method/Property
+Get element	getElementById, querySelector
+Change text	textContent, innerText
+Change HTML	innerHTML
+Change style	style.property, classList
+Add element	createElement, appendChild
+Remove element	remove(), removeChild()
+Add event listener	addEventListener
+
+Advanced Note
+Under the hood, the DOM is part of the Web APIs provided by browsers. It allows JavaScript (ECMAScript) to interact with rendered content, making web apps responsive and dynamic.

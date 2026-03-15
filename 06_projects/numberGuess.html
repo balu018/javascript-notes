@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: grid;
+            justify-content: center;
+            align-items: center;
+            
+        }
+    </style>
+</head>
+<body>
+    <h1>Guess a Number</h1><br>
+    <input type="text" placeholder="guess a number 1 to 100" id="number"> <br>
+    <input type="button" value="submit" placeholder="submit" id="button">
+    <span id="previous-guess"></span>
+    <span id="guess-remaining">10</span>
+    <span id="result"></span>
+</body>
+<script>
+    let guess_rem=document.getElementById('guess-remaining')
+    let prev=document.getElementById('previous-guess')
+    let noofguess=parseInt(guess_rem.textContent);
+    let previous;
+    const button=document.getElementById('button')
+    const guess=Math.floor((Math.random()*100)+1);
+    const res=document.getElementById('result');
+    button.addEventListener('click',function(event){
+        // event.preventDefault();
+        const num=parseInt(document.getElementById('number').value);
+        if(noofguess>0){
+            if(num===guess){
+                res.textContent="yes you guess it correct ....."
+            }else{
+                noofguess--;
+                previous=num;
+                prev.textContent=`previous guess : ${previous}`;
+                guess_rem.textContent=`guess remaining : ${noofguess}`;
+                res.textContent="wrong guess!!!!";
+
+            }
+        }else{
+            res.textContent="no more remaining guesses...";
+        }
+
+    });
+</script>
+</html>
